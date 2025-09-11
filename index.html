@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PassForge - 安全可靠的在线密码生成器，支持自定义长度、字符类型和批量生成">
+    <meta name="keywords" content="密码生成器,安全密码,随机密码,密码强度">
+    <title>PassForge - 安全密码生成器</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PassForge">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🔐</span>
+                    <h1 class="logo-text">PassForge</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" id="themeToggle" aria-label="切换主题">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="nav-btn" id="infoToggle" aria-label="使用说明">
+                        <span class="info-icon">ℹ️</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Password Generator Panel -->
+                <section class="generator-panel">
+                    <div class="panel-header">
+                        <h2>密码生成器</h2>
+                        <p class="panel-subtitle">快速生成安全可靠的密码</p>
+                    </div>
+
+                    <!-- Password Display -->
+                    <div class="password-display">
+                        <div class="password-container">
+                            <input type="text" id="passwordOutput" class="password-output" readonly placeholder="点击生成密码">
+                            <button class="copy-btn" id="copyBtn" aria-label="复制密码">
+                                <span class="copy-icon">📋</span>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">未生成</span>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Panel -->
+                    <div class="config-panel">
+                        <!-- Length Control -->
+                        <div class="config-group">
+                            <label for="passwordLength" class="config-label">
+                                密码长度: <span id="lengthValue">12</span>
+                            </label>
+                            <input type="range" id="passwordLength" class="length-slider" min="4" max="128" value="12">
+                            <div class="length-presets">
+                                <button class="preset-btn" data-length="8">8位</button>
+                                <button class="preset-btn" data-length="12">12位</button>
+                                <button class="preset-btn" data-length="16">16位</button>
+                                <button class="preset-btn" data-length="24">24位</button>
+                            </div>
+                        </div>
+
+                        <!-- Character Types -->
+                        <div class="config-group">
+                            <label class="config-label">字符类型</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="includeUppercase" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">大写字母 (A-Z)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="includeLowercase" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">小写字母 (a-z)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="includeNumbers" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">数字 (0-9)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="includeSymbols" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">特殊字符 (!@#$%^&*)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options -->
+                        <div class="config-group">
+                            <label class="config-label">高级选项</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="excludeSimilar">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">排除相似字符 (0oO1lI)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="excludeAmbiguous">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">排除歧义字符 ({[|]})</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Preset Templates -->
+                        <div class="config-group">
+                            <label class="config-label">预设模板</label>
+                            <div class="template-buttons">
+                                <button class="template-btn" data-template="simple">简单密码</button>
+                                <button class="template-btn" data-template="standard">标准密码</button>
+                                <button class="template-btn" data-template="strong">强密码</button>
+                                <button class="template-btn" data-template="ultra">超强密码</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="generateBtn">
+                                <span class="btn-icon">🎲</span>
+                                生成密码
+                            </button>
+                            <button class="btn btn-secondary" id="batchBtn">
+                                <span class="btn-icon">📋</span>
+                                批量生成
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- History Panel -->
+                    <div class="sidebar-panel">
+                        <div class="panel-header">
+                            <h3>生成历史</h3>
+                            <button class="clear-btn" id="clearHistory" aria-label="清空历史">清空</button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <p class="empty-state">暂无生成记录</p>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Panel -->
+                    <div class="sidebar-panel">
+                        <div class="panel-header">
+                            <h3>收藏夹</h3>
+                        </div>
+                        <div class="favorites-list" id="favoritesList">
+                            <p class="empty-state">暂无收藏密码</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Batch Generation Modal -->
+    <div class="modal" id="batchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>批量生成密码</h3>
+                <button class="modal-close" id="closeBatchModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="batch-config">
+                    <label for="batchCount">生成数量:</label>
+                    <input type="number" id="batchCount" min="1" max="100" value="10">
+                </div>
+                <div class="batch-actions">
+                    <button class="btn btn-primary" id="generateBatch">生成</button>
+                    <button class="btn btn-secondary" id="exportBatch">导出</button>
+                </div>
+                <div class="batch-results" id="batchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>使用说明</h3>
+                <button class="modal-close" id="closeInfoModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-content">
+                    <h4>🔐 安全特性</h4>
+                    <ul>
+                        <li>所有密码在本地生成，不会发送到服务器</li>
+                        <li>使用加密安全的随机数生成器</li>
+                        <li>支持多种字符类型组合</li>
+                        <li>实时密码强度评估</li>
+                    </ul>
+                    
+                    <h4>⚙️ 功能说明</h4>
+                    <ul>
+                        <li><strong>密码长度</strong>：4-128位可调节</li>
+                        <li><strong>字符类型</strong>：可选择包含的字符类型</li>
+                        <li><strong>高级选项</strong>：排除相似或歧义字符</li>
+                        <li><strong>批量生成</strong>：一次生成多个密码</li>
+                        <li><strong>历史记录</strong>：自动保存生成历史</li>
+                    </ul>
+                    
+                    <h4>💡 使用建议</h4>
+                    <ul>
+                        <li>建议使用12位以上的密码</li>
+                        <li>包含所有字符类型以提高安全性</li>
+                        <li>避免使用个人信息作为密码</li>
+                        <li>定期更换重要账户密码</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

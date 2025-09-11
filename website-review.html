@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="专业的网站测评平台，提供最新的网站评测、技术分析和用户体验报告">
+    <meta name="keywords" content="网站测评,网站评测,用户体验,网站分析,技术评测">
+    <title>WebReview - 专业网站测评平台</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="website-review.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🔍</span>
+                <span class="logo-text">WebReview</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reviews" class="nav-link">测评</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#categories" class="nav-link">分类</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">关于</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">联系</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">发现优质网站</span>
+                    <span class="title-line">专业测评分析</span>
+                </h1>
+                <p class="hero-subtitle">
+                    我们深入分析每个网站的界面设计、用户体验、技术实现和商业价值，
+                    为您提供最专业、最客观的网站测评报告
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">开始探索</button>
+                    <button class="btn btn-secondary">查看最新测评</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">已测评网站</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">专业评测师</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">月活跃用户</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Featured Reviews Section -->
+    <section id="reviews" class="featured-reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">精选测评</h2>
+                <p class="section-subtitle">深度分析最受欢迎的网站，为您揭示成功背后的秘密</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <!-- Review Card 1 -->
+                <article class="review-card featured">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="电商网站测评" loading="lazy">
+                        <div class="card-badge">热门</div>
+                        <div class="card-overlay">
+                            <button class="play-btn">▶</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">电商平台</span>
+                            <span class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="score">9.2</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">现代电商平台的用户体验革命</h3>
+                        <p class="card-description">
+                            深入分析知名电商平台的界面设计、购物流程优化和移动端体验，
+                            揭示如何通过细节设计提升用户转化率...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">张评测师</span>
+                                    <span class="publish-date">2天前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="128">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">128</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Review Card 2 -->
+                <article class="review-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop" alt="金融科技网站" loading="lazy">
+                        <div class="card-badge new">最新</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">金融科技</span>
+                            <span class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="score">8.7</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">金融科技平台的信任设计</h3>
+                        <p class="card-description">
+                            探讨金融科技网站如何通过视觉设计、交互体验和信息架构
+                            建立用户信任，提升品牌专业度...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">李分析师</span>
+                                    <span class="publish-date">1周前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="89">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">89</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Review Card 3 -->
+                <article class="review-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" alt="教育平台网站" loading="lazy">
+                        <div class="card-badge trending">趋势</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">在线教育</span>
+                            <span class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="score">9.0</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">在线教育平台的互动体验设计</h3>
+                        <p class="card-description">
+                            分析在线教育平台如何通过游戏化设计、进度可视化和
+                            社交功能提升学习参与度和完成率...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">王研究员</span>
+                                    <span class="publish-date">3天前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="156">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">156</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Review Card 4 -->
+                <article class="review-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=400&fit=crop" alt="SaaS产品网站" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">SaaS产品</span>
+                            <span class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="score">8.5</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">SaaS产品的着陆页优化策略</h3>
+                        <p class="card-description">
+                            深入研究SaaS产品如何通过清晰的价值主张、社会证明
+                            和转化漏斗设计提升用户注册转化率...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">陈专家</span>
+                                    <span class="publish-date">5天前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="73">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">73</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Review Card 5 -->
+                <article class="review-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=400&fit=crop" alt="创意设计网站" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">创意设计</span>
+                            <span class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="score">9.3</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">创意设计工作室的视觉冲击力</h3>
+                        <p class="card-description">
+                            探索创意设计工作室如何通过大胆的视觉设计、动画效果
+                            和交互创新打造令人印象深刻的品牌形象...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">刘设计师</span>
+                                    <span class="publish-date">1周前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="201">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">201</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Review Card 6 -->
+                <article class="review-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="数据分析网站" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="category">数据分析</span>
+                            <span class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="score">8.8</span>
+                            </span>
+                        </div>
+                        <h3 class="card-title">数据可视化平台的信息架构</h3>
+                        <p class="card-description">
+                            分析数据可视化平台如何通过清晰的信息层次、直观的图表设计
+                            和交互式探索功能帮助用户理解复杂数据...
+                        </p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="作者头像" class="author-avatar">
+                                <div class="author-details">
+                                    <span class="author-name">赵数据师</span>
+                                    <span class="publish-date">4天前</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn like-btn" data-count="94">
+                                    <span class="btn-icon">❤️</span>
+                                    <span class="btn-text">94</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <span class="btn-icon">📤</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="load-more">
+                <button class="btn btn-outline">加载更多测评</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">热门分类</h2>
+                <p class="section-subtitle">按行业和类型浏览我们的测评内容</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">🛒</div>
+                    <h3 class="category-title">电商平台</h3>
+                    <p class="category-description">购物体验、支付流程、商品展示</p>
+                    <div class="category-count">45篇测评</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">💼</div>
+                    <h3 class="category-title">企业服务</h3>
+                    <p class="category-description">B2B平台、管理工具、协作软件</p>
+                    <div class="category-count">38篇测评</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🎓</div>
+                    <h3 class="category-title">在线教育</h3>
+                    <p class="category-description">学习平台、课程设计、互动体验</p>
+                    <div class="category-count">32篇测评</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3 class="category-title">创意设计</h3>
+                    <p class="category-description">设计工作室、作品展示、创意表达</p>
+                    <div class="category-count">28篇测评</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🏥</div>
+                    <h3 class="category-title">医疗健康</h3>
+                    <p class="category-description">医疗平台、健康管理、预约系统</p>
+                    <div class="category-count">25篇测评</div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🍽️</div>
+                    <h3 class="category-title">餐饮服务</h3>
+                    <p class="category-description">外卖平台、餐厅官网、预订系统</p>
+                    <div class="category-count">22篇测评</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2 class="newsletter-title">订阅我们的测评报告</h2>
+                    <p class="newsletter-subtitle">第一时间获取最新的网站测评和行业洞察</p>
+                </div>
+                <div class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="输入您的邮箱地址" class="email-input">
+                        <button class="btn btn-primary">订阅</button>
+                    </div>
+                    <p class="form-note">我们承诺不会发送垃圾邮件，您可以随时取消订阅</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🔍</span>
+                        <span class="logo-text">WebReview</span>
+                    </div>
+                    <p class="footer-description">
+                        专业的网站测评平台，致力于为用户提供最客观、最深入的网站分析报告。
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📱</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="#reviews">最新测评</a></li>
+                        <li><a href="#categories">分类浏览</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">电商平台</a></li>
+                        <li><a href="#">企业服务</a></li>
+                        <li><a href="#">在线教育</a></li>
+                        <li><a href="#">创意设计</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">联系我们</h4>
+                    <div class="contact-info">
+                        <p>📧 contact@webreview.com</p>
+                        <p>📞 +86 400-123-4567</p>
+                        <p>📍 北京市朝阳区科技园区</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 WebReview. 保留所有权利。</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">隐私政策</a>
+                        <a href="#">服务条款</a>
+                        <a href="#">Cookie政策</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <span class="arrow-up">↑</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="website-review.js"></script>
+</body>
+</html>
